@@ -38,10 +38,7 @@
 | Candidate | Reason |
 |---|---|
 | Belkin 10000 mAh power bank (`B0928LVPNW`) | Product page ₹1,499 vs card ₹999, no coupon shown: drift. Added to `dd-rejected.json` |
-| Gwalia bhujia, JioMart Tata hing | GROCERY filter |
-| Flipkart Minutes, X card post | JUNK filter |
-| Hamaramall hair dryer, JioMart Realme Buds, Senco silver (Instamart) | No ld+json on the product page, so no price check |
-| Motorola g37, ViewSonic 27", Mivi H880 | Rejected within the last 24 h |
+| Gwalia bhujia, Flipkart Minutes, Hamaramall hair dryer, JioMart Realme Buds, JioMart Tata hing, Motorola g37, ViewSonic 27", Mivi H880, Senco silver (Instamart), X card post | Already in `dd-rejected.json` from an earlier tick (within 24 h), so skipped without a re-check |
 
 ## Freshness
 
