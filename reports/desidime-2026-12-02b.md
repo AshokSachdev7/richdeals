@@ -31,7 +31,7 @@
 | # | Deal | Product page |
 |---|---|---|
 | 18228 | CELLO toaster | ₹327; the card's ₹196 is post-coupon |
-| 10599 | `B0FG34VR4L` | ₹4,999 vs card ₹2,999; DB already carries ₹4,999 (repriced in ingest 12-02a) |
+| 10599 | Cello Discovery Pro juicer mixer grinder (`B0FG34VR4L`) | ₹4,999 vs card ₹2,999; DB already carries ₹4,999 / ₹8,995 (repriced in desidime 12-02a) |
 
 ## Rejected / skipped
 
