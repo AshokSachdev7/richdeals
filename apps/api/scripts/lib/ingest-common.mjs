@@ -73,7 +73,9 @@ export function affiliate(finalUrl) {
     // real product paths are /<slug>/p/itm<hash>; /desidime/p/desidime_deals is a
     // tracking landing. Anchored, so a redirect artifact glued onto the front
     // (see the deeplink note above) can't smuggle a bad path through.
-    if (!pid || !/^\/[a-z0-9.-]+\/p\/itm[a-z0-9]+$/i.test(fkPath)) return null;
+    // Since 12-01 DesiDime also resolves to /<slug>/p/itm?pid= (bare itm) and
+    // /p/p/item?pid= — Flipkart serves the PDP (ld+json) off the pid for both.
+    if (!pid || !/^\/[a-z0-9.-]+\/p\/(itm[a-z0-9]*|item)$/i.test(fkPath)) return null;
     // page (no affid) is what we curl for the price — the resolved URL can be a
     // dl.flipkart.com redirect stub that carries no Product ld+json at all.
     const path = `https://www.flipkart.com${fkPath}?pid=${pid}`;
