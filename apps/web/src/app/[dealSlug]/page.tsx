@@ -499,10 +499,25 @@ export default async function DealPage({ params }: Props) {
       {/* Forum thread — votes, comments, still-working reports live on the deal itself */}
       <ForumThread slug={deal.slug} />
 
-      {/* Price history — only meaningful with more than one point */}
-      {deal.priceHistory.length > 1 && (
-        <section className="mt-12">
-          <h2 className="font-display text-xl font-bold text-ink">Price history</h2>
+      {/* Price history — GEO: an answer-first, extractable summary built only from
+          real PriceHistory rows (desc by postedAt), shown even with a single check.
+          The dated list below it only appears once there is more than one point. */}
+      {deal.priceHistory.length > 0 && (() => {
+        const ph = deal.priceHistory;
+        const day = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+        const low = ph.reduce((a, b) => (b.price < a.price ? b : a));
+        const high = ph.reduce((a, b) => (b.price > a.price ? b : a));
+        const first = ph[ph.length - 1];
+        const latest = ph[0];
+        return (
+        <section className="mt-12" aria-labelledby="price-history">
+          <h2 id="price-history" className="font-display text-xl font-bold text-ink">Price history</h2>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-gray-700">
+            {ph.length === 1
+              ? <>We first tracked this deal at <strong>{formatINR(latest.price)}</strong> on {day(latest.postedAt)}. That is the only price check so far; a new row is added each time the price is re-verified on the {deal.store.name} page.</>
+              : <>We have checked this price <strong>{ph.length} times</strong> since {day(first.postedAt)}. Lowest tracked: <strong>{formatINR(low.price)}</strong> ({day(low.postedAt)}). Highest tracked: {formatINR(high.price)} ({day(high.postedAt)}). Latest check: <strong>{formatINR(latest.price)}</strong> on {day(latest.postedAt)}{latest.price === low.price ? ", which matches the lowest price we have tracked" : ""}.</>}
+          </p>
+          {ph.length > 1 && (
           <ol className="mt-4 max-w-md">
             {deal.priceHistory.map((p, i) => (
               <li key={i} className="flex items-center gap-3 border-b border-gray-100 py-2.5 last:border-0">
@@ -514,8 +529,10 @@ export default async function DealPage({ params }: Props) {
               </li>
             ))}
           </ol>
+          )}
         </section>
-      )}
+        );
+      })()}
 
       {/* Related */}
       {related.length > 0 && (
