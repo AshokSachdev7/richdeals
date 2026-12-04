@@ -34,17 +34,18 @@
 
 **Posts**
 
-- #657  (its blog tick already pinged it; re-pinging is harmless)
+- #657 `/blog/bike-engine-oil-grade-15w-50-vs-10w-30-which-to-use-india` (its blog tick already pinged it; re-pinging is harmless)
 
-**Hubs (added by slug mode):** , , 
+**Hubs (added by slug mode):** `/`, `/offers`, `/sitemap.xml`
+
 ## CEO audit (~07:17 IST)
 
 | Check | Value | Status |
 |---|---|---|
-| Prod       | 6/6 200 | OK |
+| Prod `/` `/offers` `/blog` `/sitemap.xml` `/feed.xml` `/api/deals` | 6/6 200 | OK |
 | LIVE / PENDING_REVIEW / EXPIRED | 17,741 / 0 / 472 | OK |
 | LIVE null price / null image | 0 / 0 | OK |
-| Newest deal | #18363, ~128 min old | OK (overnight lull; desidime 07:43, IFS 08:53 next) |
+| Newest deal | #18363, ~128 min old | OK (overnight lull; desidime 08:26, IFS 08:53 next) |
 | Posts | 525, 0 coverless, 0 seo-less | OK |
 | Posts/day IST | 11-30..12-04 = 2 each (#648–#657) | OK |
 | Crons | 9/9 (CronList matches roster) | OK |
@@ -55,6 +56,6 @@
 - **Reprice the top-100 pins and write PriceHistory rows: 4 pins pass 7 days on 12-05, 82 on 12-06.**
 - The IFS redirector is dead. The thumb-id fallback only works for Amazon.
 - Only about 6 of the 13 Telegram groups are active.
--  nulls DesiDime Flipkart  URLs.
+- `affiliate()` nulls DesiDime Flipkart `/a/p/b?pid=` URLs.
 - #2012 has a broken Flipkart URL (it is un-pinned and noindex).
 - Prod has no REVALIDATE_SECRET. Adding one touches credentials, so it is the owner's call.
