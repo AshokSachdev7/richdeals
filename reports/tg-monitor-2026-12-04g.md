@@ -21,7 +21,7 @@ None new. `7tW76x` (Myntra 24076060) was rejected at 04e for price drift and is 
 ## Skipped
 
 - ONLINE SHOPPING DEALS, INDIAN CHEAP DEALS, Rogerkart, CoolzTricks: newest post already seen.
-- NonStopDeals: new post, Caprese handbags `fkrt.it/dyoEV7uuuN` ("Surf All Pages"), which is a category page. Added to the seen file.
+- NonStopDeals: new post, Caprese handbags `fkrt.it/dyoEV7uuuN` ("Surf All Pages"), which is a category page. Already in the seen file (count stays 6,393).
 - SB Loots: notification-settings promo.
 - Dealzone: Myntra GAP (multi-product, 4 links).
 - Dealdost: Mi TV Flipkart (multi-product).
