@@ -17,7 +17,7 @@ New posts since 12-06i:
 | amazn.lt/OxdaJra4 | Glen 18L OTG (B0FQ2F9SZ8) | #18401 (IFS 12-06a), same ₹3,995. PriceHistory row only |
 | myntr.in/Nprb5q, /6ZZTDt | ASICS GEL-33 (Myntra 22129410 / 22129412) | Rejected: one has no ld+json, the other is OutOfStock |
 
-The seen list now has 6,508 entries (6 added). No IndexNow ping was needed: no new pages, and a PriceHistory-only refresh does not change visible content.
+The seen list now has 6,507 entries (5 added). No IndexNow ping was needed: no new pages, and a PriceHistory-only refresh does not change visible content.
 
 ## CEO audit
 
