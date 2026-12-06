@@ -181,7 +181,7 @@ export default async function HomePage({ searchParams }: Props) {
               </li>
             ))}
           </ul>
-          <Link href="/blog" className="mt-3 inline-block text-sm font-semibold text-brand hover:underline">
+          <Link href="/guides" className="mt-3 inline-block text-sm font-semibold text-brand hover:underline">
             All guides →
           </Link>
         </section>

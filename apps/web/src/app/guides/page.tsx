@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getPosts } from "@/lib/api";
+import { absUrl, SITE_NAME } from "@/lib/site";
+import POST_REDIRECTS from "../../../post-redirects.json";
+
+// Flat archive of every buying guide (owner 2026-12-07). GSC showed most posts "URL is unknown to
+// Google" because /blog paginates 30 at a time (~17 pages deep). This puts every guide two clicks
+// from the homepage. ponytail: one flat list; split by month/topic only if it grows past ~2,000.
+export const revalidate = 1800;
+
+export const metadata: Metadata = {
+  title: `All Buying Guides — ${SITE_NAME}`,
+  description: "Every RichDeals buying guide and product comparison for Indian shoppers, in one list: appliances, gadgets, home, kitchen, beauty and more.",
+  alternates: { canonical: absUrl("/guides") },
+  robots: { index: true, follow: true },
+};
+
+export default async function GuidesPage() {
+  const posts = (await getPosts()).items.filter((p) => !(p.slug in POST_REDIRECTS));
+  return (
+    <main className="mx-auto max-w-5xl px-4 py-8">
+      <h1 className="font-display text-2xl font-bold text-ink">All buying guides ({posts.length})</h1>
+      <p className="mt-2 text-sm text-gray-600">
+        Every guide and comparison we have published, newest first. Each one explains what to look for and links to live deals.
+      </p>
+      <ul className="mt-6 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+        {posts.map((p) => (
+          <li key={p.slug}>
+            <Link href={`/blog/${p.slug}`} className="text-brand hover:underline">
+              {p.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}

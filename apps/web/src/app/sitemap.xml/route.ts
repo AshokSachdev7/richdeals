@@ -1,10 +1,12 @@
 import { absUrl } from "@/lib/site";
 
-// Sitemap INDEX. robots.txt points here; the children are split by page type
-// so GSC shows indexing per type. Deals = top-100 indexable only.
+// Sitemap INDEX. robots.txt points here.
+// Owner directive 2026-12-07: submit BLOG ONLY. GSC showed most blog posts "URL is unknown to
+// Google" while crawl went to thin deal/hub pages. The pages/deals children still exist at their
+// URLs (already-indexed pages stay indexed); they are just no longer advertised in the index.
 export const revalidate = 1800;
 
-const CHILDREN = ["/sitemaps/pages/sitemap.xml", "/sitemaps/deals/sitemap.xml", "/sitemaps/blog/sitemap.xml"];
+const CHILDREN = ["/sitemaps/blog/sitemap.xml"];
 
 export function GET() {
   const lastmod = new Date().toISOString();

@@ -1,4 +1,5 @@
-import { getDeals, getStores, getCategories, getTopDeals } from "@/lib/api";
+import { getDeals, getStores, getCategories, getTopDeals, getPosts } from "@/lib/api";
+import POST_REDIRECTS from "../../../post-redirects.json";
 import { absUrl, SITE_NAME, formatINR, discountOf, dealIndexable, dealProductName } from "@/lib/site";
 
 // Always render live so a deploy-time API blip never caches an empty file.
@@ -10,12 +11,18 @@ export const dynamic = "force-dynamic";
 // Only the top-100 indexable deals (same set as sitemaps/deals) — the rest are
 // noindex, so pointing answer engines at them would contradict the page.
 export async function GET() {
-  const [{ top, deals: topDeals }, total, stores, categories] = await Promise.all([
+  const [{ top, deals: topDeals }, total, stores, categories, posts] = await Promise.all([
     getTopDeals(),
     getDeals({ limit: 1 }).then((p) => p.total),
     getStores(),
     getCategories(),
+    getPosts(),
   ]);
+  // Every live buying guide (owner 2026-12-07: guides are the pages we want cited). Redirected slugs excluded.
+  const guideLines = posts.items
+    .filter((p) => !(p.slug in POST_REDIRECTS))
+    .map((p) => `- [${p.title}](${absUrl(`/blog/${p.slug}`)})${p.seoDesc ? `: ${p.seoDesc}` : ""}`)
+    .join("\n");
   const deals = topDeals.filter((d) => dealIndexable(d, top));
 
   const dealBlocks = deals
@@ -54,6 +61,12 @@ ${storeLine}
 ## Categories
 ${catLine}
 
+## Buying Guides
+
+Original India-focused buying guides and comparisons (prices in INR):
+
+${guideLines}
+
 ## Top Deals
 
 ${dealBlocks}
@@ -63,7 +76,7 @@ ${dealBlocks}
 - Freebies hub: ${absUrl("/freebies")}
 - Free samples guide: ${absUrl("/blog/how-to-get-free-samples-freebies-india")}
 - Sitemap index: ${absUrl("/sitemap.xml")}
-- Top deals sitemap: ${absUrl("/sitemaps/deals/sitemap.xml")}
+- Guides sitemap: ${absUrl("/sitemaps/blog/sitemap.xml")}
 - Concise index: ${absUrl("/llms.txt")}
 - RSS: ${absUrl("/feed.xml")}
 `;
