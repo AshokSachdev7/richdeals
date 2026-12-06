@@ -109,7 +109,7 @@ cited by AI answer engines:
 
 Site-wide AEO/GEO: `robots.ts` explicitly allows all AI crawlers (GPTBot,
 ClaudeBot, PerplexityBot, Google-Extended, etc.); `/llms.txt` +
-`/llms-full.txt` route handlers; sitemap index (pages / deals / blog — deals child = TOP-100 indexable only per owner directive 2026-10-16, commit 216e250; all other deal pages stay live but `noindex,follow` and out of the sitemap, by design — not rot) + IndexNow (key
+`/llms-full.txt` route handlers; sitemap index = BLOG ONLY since 2026-12-07 (owner directive, commit 8ba6838; blog child leads with /guides + /blog hubs; the pages + deals children still exist at their URLs but are no longer listed in the index — deals child = TOP-100 indexable only, other deal pages `noindex,follow` by design) + IndexNow (key
 `33f3a9d63ca15676bbd90586ea80e65f`) pinged to api.indexnow.org + Bing.
 
 ## Telegram deal sourcing (multi-group)
