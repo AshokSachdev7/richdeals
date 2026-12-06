@@ -38,3 +38,11 @@ Reprices on old rows had left copy such as "checked on Amazon.in on 1 December 2
 | LIVE null price / null image | 0 / 0 |
 | Broadcast cursor vs DB max | 18444 vs 18446. Today's backlog has drained |
 | Unpushed commits | 0 before this report |
+
+## Follow-up: reprice rewriter bug fixed and 10 rows repaired
+
+While adding the date refresh to `_rp1206v3.cjs`, its self-check showed that the ₹ regex `[\d,]+` swallowed a trailing comma. "M.R.P. of ₹599, 71% off" came out as "₹599 71% off".
+
+- Both rewriters (`_rp1206v2.cjs` and `_rp1206v3.cjs`) now use `\d[\d,]*\d`. The self-check asserts pass: comma kept after the MRP and after the price, date refreshed, per-unit rate scaled.
+- `_comma1206.cjs` scanned the 49 rows the rewriters touched today and put the comma back in 10: 5177, 2101, 14532, 18351, 14284, 988, 14565, 2108, 14357, 6414. A re-run finds 0.
+- IndexNow: HTTP 200 for 13 URLs.
