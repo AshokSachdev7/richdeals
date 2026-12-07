@@ -27,13 +27,17 @@ export class PostsService {
 
   // ?limit=N keeps small consumers (homepage) off the 3.7MB full list.
   // ponytail: 5000 cap is all posts today (512); slug-only sitemap query if the full list outgrows it.
-  async list(limit = 5000) {
+  async list(limit = 5000, lite = false) {
     const rows = await this.prisma.post.findMany({
       where: { publishedAt: { not: null } },
       orderBy: { publishedAt: 'desc' },
       take: Math.min(limit, 5000),
     });
-    return { items: rows.map(toPostDTO), nextCursor: null, total: rows.length };
+    // lite: no body, for per-request link pickers (deal-page guide links) that
+    // must not pull the 3.7MB full list. ponytail: still reads body from PG; add a select if it ever matters.
+    const items = rows.map(toPostDTO);
+    if (lite) for (const i of items) { i.content = null as unknown as string; }
+    return { items, nextCursor: null, total: rows.length };
   }
 
   async getBySlug(slug: string) {

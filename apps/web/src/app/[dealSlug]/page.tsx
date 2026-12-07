@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import ProductImage from "@/components/ProductImage";
-import { getDeal, getDeals, getTopDealSlugs } from "@/lib/api";
+import { getDeal, getDeals, getTopDealSlugs, getPostIndex } from "@/lib/api";
+import { dealGuides } from "@/lib/blog";
 import DealGrid from "@/components/DealGrid";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
@@ -117,9 +118,12 @@ export default async function DealPage({ params }: Props) {
   const expired = deal.status === "EXPIRED";
   const canonical = absUrl(`/${deal.slug}`);
 
-  const related = (await getDeals({ store: deal.store.slug, limit: 12 })).items.filter(
-    (d) => d.id !== deal.id,
-  );
+  const [relatedPage, postIdx] = await Promise.all([
+    getDeals({ store: deal.store.slug, limit: 12 }),
+    getPostIndex(),
+  ]);
+  const related = relatedPage.items.filter((d) => d.id !== deal.id);
+  const guides = dealGuides(deal, postIdx, 4);
 
   const crumbs = [
     { name: "Home", href: "/" },
@@ -495,6 +499,28 @@ export default async function DealPage({ params }: Props) {
           ))}
         </div>
       </section>
+
+      {/* Buying guides — routes the crawl Google spends on deal pages into the blog,
+          and gives readers the comparison context a bare price can't. */}
+      {guides.length > 0 && (
+        <section className="mt-12" aria-labelledby="guides-heading">
+          <h2 id="guides-heading" className="font-display text-xl font-bold text-ink">Buying guides</h2>
+          <ul className="mt-4 grid max-w-3xl gap-3 sm:grid-cols-2">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link
+                  href={`/blog/${g.slug}`}
+                  className="block h-full rounded-2xl bg-white p-4 ring-1 ring-gray-200/80 transition hover:ring-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+                >
+                  <span className="font-semibold text-ink">{g.title}</span>
+                  {g.excerpt && <span className="mt-1 line-clamp-2 block text-sm text-gray-600">{g.excerpt}</span>}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/guides" className="mt-3 inline-block text-sm font-semibold text-brand hover:underline">All buying guides →</Link>
+        </section>
+      )}
 
       {/* Forum thread — votes, comments, still-working reports live on the deal itself */}
       <ForumThread slug={deal.slug} />

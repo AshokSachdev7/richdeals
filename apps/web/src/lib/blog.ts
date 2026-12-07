@@ -45,6 +45,20 @@ export function relatedPosts(post: PostDTO, all: PostDTO[], n = 3): PostDTO[] {
     .map((x) => x.p);
 }
 
+// Guides for a deal page. Deal pages are where Google spends its crawl (17.8k of them),
+// and before this they linked only to other noindex deals, so most posts were never
+// fetched. Topic match first; ties (incl. score 0) break on a slug hash, so different
+// deals surface different guides and the crawl spreads across the whole archive.
+export function dealGuides(deal: { slug: string; title: string; categories?: { name: string }[] }, all: PostDTO[], n = 4): PostDTO[] {
+  const t = titleTokens(`${deal.title} ${(deal.categories ?? []).map((c) => c.name).join(" ")}`);
+  return all
+    .filter((p) => !(p.slug in POST_REDIRECTS))
+    .map((p) => ({ p, score: [...titleTokens(`${p.title} ${p.excerpt ?? ""}`)].filter((w) => t.has(w)).length, h: hash(deal.slug + p.slug) }))
+    .sort((a, b) => b.score - a.score || a.h - b.h)
+    .slice(0, n)
+    .map((x) => x.p);
+}
+
 // On-brand gradient chosen deterministically from the slug (no cover image needed).
 const GRADIENTS = [
   "from-brand to-brand-dark",

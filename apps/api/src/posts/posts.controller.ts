@@ -6,8 +6,8 @@ export class PostsController {
   constructor(private readonly posts: PostsService) {}
 
   @Get()
-  list(@Query('limit') limit?: string) {
-    return this.posts.list(Number(limit) || undefined);
+  list(@Query('limit') limit?: string, @Query('lite') lite?: string) {
+    return this.posts.list(Number(limit) || undefined, lite === '1');
   }
 
   @Get(':slug')

@@ -150,6 +150,16 @@ export function getPosts(): Promise<Paginated<PostDTO>> {
   return apiGet(`/posts`, emptyPage<PostDTO>());
 }
 
+// Body-less index of every post (~150KB vs 3.7MB) for per-request link pickers.
+// ponytail: module-level memo, 10 min — deal pages are force-dynamic so fetch cache can't hold it.
+let postIndex: { at: number; items: PostDTO[] } | null = null;
+export async function getPostIndex(): Promise<PostDTO[]> {
+  if (postIndex && Date.now() - postIndex.at < 600_000) return postIndex.items;
+  const r = await apiGet(`/posts?lite=1`, emptyPage<PostDTO>(), 0);
+  if (r.items.length) postIndex = { at: Date.now(), items: r.items };
+  return r.items;
+}
+
 // Small slice for the homepage's guide links — the full list is ~3.7MB.
 export function getLatestPosts(n: number): Promise<Paginated<PostDTO>> {
   return apiGet(`/posts?limit=${n}`, emptyPage<PostDTO>());
