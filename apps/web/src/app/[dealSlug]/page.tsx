@@ -9,7 +9,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import CopyCode from "@/components/CopyCode";
 import ForumThread from "@/components/ForumThread";
-import { SITE_NAME, absUrl, formatINR, discountOf, dealSeoTitle, dealFaq, dealProductName, dealSummary, dealIndexable, dealPriceCheck } from "@/lib/site";
+import { SITE_NAME, absUrl, formatINR, discountOf, dealSeoTitle, dealFaq, dealProductName, dealSummary, dealIndexable, dealPriceCheck, RICH_SNIPPETS } from "@/lib/site";
 
 // Always SSR fresh: ISR + broken on-demand revalidation was serving stale deal
 // pages (old prices, removed UI) for far longer than the revalidate window.
@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // the ranking signal and the brand tail only ate SERP width (title hit 75c).
     title: { absolute: seoTitle },
     description,
-    robots: { index: indexable, follow: true },
+    robots: { index: indexable, follow: true, ...RICH_SNIPPETS },
     alternates: { canonical },
     openGraph: {
       siteName: SITE_NAME,

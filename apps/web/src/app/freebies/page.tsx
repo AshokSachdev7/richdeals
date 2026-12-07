@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import SortControl from "@/components/SortControl";
 import Pager from "@/components/Pager";
 import { HubBullets, HubFaq, newestUpdated } from "@/components/HubExplainer";
-import { SITE_NAME, absUrl, itemListSchema, breadcrumbSchema } from "@/lib/site";
+import { SITE_NAME, absUrl, itemListSchema, breadcrumbSchema, RICH_SNIPPETS } from "@/lib/site";
 
 const BULLETS = [
   { label: "What's here", text: "live deals priced at ₹99 or less from Amazon, Flipkart and other Indian stores, each listed with the price we verified when it was added." },
@@ -31,7 +31,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   return {
     title: "Freebies Under ₹99 in India Today – Near-Free Deals",
     description: `Freebies and near-free deals in India, every one ₹99 or less and price-checked when listed — Amazon, Flipkart and more, updated through the day on ${SITE_NAME}.`,
-    robots: cursor ? { index: false, follow: true } : { index: true, follow: true },
+    robots: cursor ? { index: false, follow: true } : { index: true, follow: true, ...RICH_SNIPPETS },
     alternates: { canonical: absUrl("/freebies") },
     openGraph: { siteName: SITE_NAME, locale: "en_IN", title: "Freebies Under ₹99 in India Today", description: `Near-free deals, every one ₹99 or less, updated today on ${SITE_NAME}.`, url: absUrl("/freebies"), type: "website", images: [{ url: absUrl("/og.png"), width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title: "Freebies Under ₹99 in India Today" },

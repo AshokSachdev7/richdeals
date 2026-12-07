@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import SortControl from "@/components/SortControl";
 import Pager from "@/components/Pager";
 import { HubBullets, HubFaq, newestUpdated } from "@/components/HubExplainer";
-import { SITE_NAME, absUrl, itemListSchema, breadcrumbSchema } from "@/lib/site";
+import { SITE_NAME, absUrl, itemListSchema, breadcrumbSchema, RICH_SNIPPETS } from "@/lib/site";
 
 const BULLETS = [
   { label: "What's here", text: "live deals that carry an extra coupon on top of the sale price — mostly Amazon clip coupons, plus bank and store offers." },
@@ -31,7 +31,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   return {
     title: "Amazon Coupons Today – Clip Coupon Deals in India",
     description: `Amazon clip coupons and extra-coupon deals in India today — price-checked products with an extra coupon on top of the sale price, updated daily on ${SITE_NAME}.`,
-    robots: cursor ? { index: false, follow: true } : { index: true, follow: true },
+    robots: cursor ? { index: false, follow: true } : { index: true, follow: true, ...RICH_SNIPPETS },
     alternates: { canonical: absUrl("/coupons") },
     openGraph: { siteName: SITE_NAME, locale: "en_IN", title: "Amazon Coupons Today – Clip Coupon Deals", description: `Price-checked deals with an extra coupon on top, updated daily on ${SITE_NAME}.`, url: absUrl("/coupons"), type: "website", images: [{ url: absUrl("/og.png"), width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title: "Amazon Coupons Today – Clip Coupon Deals" },

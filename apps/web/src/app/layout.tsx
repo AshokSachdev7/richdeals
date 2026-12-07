@@ -7,7 +7,7 @@ import SiteHeader from "@/components/SiteHeader";
 import Analytics from "@/components/Analytics";
 import AdSense from "@/components/AdSense";
 import TelegramModal from "@/components/TelegramModal";
-import { SITE_NAME, SITE_URL, SITE_TAGLINE, absUrl } from "@/lib/site";
+import { SITE_NAME, SITE_URL, SITE_TAGLINE, absUrl, RICH_SNIPPETS } from "@/lib/site";
 
 const rubik = Rubik({
   subsets: ["latin"],
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: `${SITE_NAME} — ${SITE_TAGLINE}`,
   },
   twitter: { card: "summary_large_image", title: SITE_NAME },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, ...RICH_SNIPPETS },
   // ponytail: tokens are public, read from env → owner pastes GSC/Bing token,
   // redeploy, no code edit. Field omitted when unset (no empty meta).
   verification: {

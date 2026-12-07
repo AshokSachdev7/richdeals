@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPosts } from "@/lib/api";
-import { absUrl, SITE_NAME } from "@/lib/site";
+import { absUrl, SITE_NAME, RICH_SNIPPETS } from "@/lib/site";
 import POST_REDIRECTS from "../../../post-redirects.json";
 
 // Flat archive of every buying guide (owner 2026-12-07). GSC showed most posts "URL is unknown to
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: `All Buying Guides — ${SITE_NAME}`,
   description: "Every RichDeals buying guide and product comparison for Indian shoppers, in one list: appliances, gadgets, home, kitchen, beauty and more.",
   alternates: { canonical: absUrl("/guides") },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, ...RICH_SNIPPETS },
 };
 
 export default async function GuidesPage() {

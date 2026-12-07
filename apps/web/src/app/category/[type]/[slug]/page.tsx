@@ -7,7 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import SortControl from "@/components/SortControl";
 import Pager from "@/components/Pager";
 import CollectionSeo from "@/components/CollectionSeo";
-import { SITE_NAME, absUrl, CATEGORY_TYPE_LABEL, dealItemListSchema, breadcrumbSchema } from "@/lib/site";
+import { SITE_NAME, absUrl, CATEGORY_TYPE_LABEL, dealItemListSchema, breadcrumbSchema, RICH_SNIPPETS } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -38,7 +38,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   return {
     title,
     description,
-    robots: cursor ? { index: false, follow: true } : { index: true, follow: true },
+    robots: cursor ? { index: false, follow: true } : { index: true, follow: true, ...RICH_SNIPPETS },
     alternates: { canonical: absUrl(`/category/${type}/${slug}`) },
     openGraph: { siteName: SITE_NAME, locale: "en_IN", title: `${title} | ${SITE_NAME}`, description, type: "website", images: [{ url: absUrl("/og.png"), width: 1200, height: 630 }] },
   };

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getPosts } from "@/lib/api";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import BlogCard from "@/components/BlogCard";
-import { SITE_NAME, absUrl, breadcrumbSchema } from "@/lib/site";
+import { SITE_NAME, absUrl, breadcrumbSchema, RICH_SNIPPETS } from "@/lib/site";
 import POST_REDIRECTS from "../../../post-redirects.json";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +29,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     description: BLOG_DESC,
     // Page 2+ exists to be crawled (it carries the only links to older posts),
     // not indexed — same pattern the store hubs use for cursor pages.
-    robots: page > 1 ? { index: false, follow: true } : { index: true, follow: true },
+    robots: page > 1 ? { index: false, follow: true } : { index: true, follow: true, ...RICH_SNIPPETS },
     alternates: { canonical: url },
     openGraph: { siteName: SITE_NAME, locale: "en_IN", title, description: BLOG_DESC, url, type: "website", images: [{ url: absUrl("/og.png"), width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title, description: BLOG_DESC },

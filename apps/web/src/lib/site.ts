@@ -2,6 +2,11 @@ import type { DealDTO } from "@deals/shared";
 
 // Central site constants + tiny pure helpers reused across pages/components.
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+// Lets Google show large image previews (Discover, image-rich results) and full
+// snippets (AI Overviews quote longer passages). Spread into every robots object
+// that can be indexable — a page-level robots replaces the layout's wholesale.
+export const RICH_SNIPPETS = { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } as const;
+
 export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "RichDeals";
 export const SITE_TAGLINE = "Best Deals, Coupons & Freebies in India";
 

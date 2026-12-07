@@ -10,7 +10,7 @@ import SortControl from "@/components/SortControl";
 import Pager from "@/components/Pager";
 import CollectionSeo from "@/components/CollectionSeo";
 import { hasStoreSeo, storeSeo } from "@/lib/store-seo";
-import { SITE_NAME, absUrl, dealItemListSchema, breadcrumbSchema } from "@/lib/site";
+import { SITE_NAME, absUrl, dealItemListSchema, breadcrumbSchema, RICH_SNIPPETS } from "@/lib/site";
 
 export const revalidate = 300;
 
@@ -41,7 +41,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     robots:
       cursor || (store.liveDeals === 0 && !hasStoreSeo(store.slug))
         ? { index: false, follow: true }
-        : { index: true, follow: true },
+        : { index: true, follow: true, ...RICH_SNIPPETS },
     alternates: { canonical: absUrl(`/stores/${store.slug}`) },
     openGraph: {
       siteName: SITE_NAME,
