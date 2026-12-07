@@ -167,12 +167,14 @@ default, `ALL_COVERS=1` to redo all). `blog/[slug]/page.tsx` already renders
 
 All scheduled work runs as **session crons** (CronCreate) — in-memory, they
 die when the Claude session exits and auto-expire after 7 days. The roster
-(source of truth) is `.claude/cron-schedules.md`: 8 jobs — telegram-deal-monitor
+(source of truth) is `.claude/cron-schedules.md`: 9 jobs — telegram-deal-monitor
 (`37 * * * *`), deal-ingest indiafreestuff (`23 */2 * * *`), CONTENT-SEO blog
 (`9 */6 * * *`), INDEXNOW (`53 */6 * * *`), SCHEMA-AUDIT (`9 4 * * *`), SITEMON
 + CEO audit (`47 * * * *`), AI-OVERVIEW (`9 11 * * 3`), SEO-AUDIT-FIX daily
 (`28 5 * * *` — full-site qiaomu-seo audit + apply safe on-page fixes with full
-permission/CEO mode + deploy + freshness ping; asks before money/creds/prod-delete/paid-data/outside-posting).
+permission/CEO mode + deploy + freshness ping; asks before money/creds/prod-delete/paid-data/outside-posting),
+GSC-REQUEST-INDEX daily (`17 10 * * *` — GSC UI Request indexing for 10 never-requested
+guides via the logged-in Playwright profile, log in `data/gsc-requested.json`).
 
 **When the owner says "restore all crons" (or "recreate all crons"):** read
 `.claude/cron-schedules.md` and recreate every job in it with CronCreate,
