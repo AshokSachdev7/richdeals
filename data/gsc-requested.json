@@ -421,5 +421,65 @@
   "date": "2026-12-21",
   "status": "discovered",
   "result": "ok"
+ },
+ {
+  "slug": "usb-wifi-adapter-vs-usb-c-ethernet-adapter-desktop-laptop-india-2026",
+  "date": "2026-12-22",
+  "status": "unknown",
+  "result": "ok"
+ },
+ {
+  "slug": "add-bluetooth-to-pc-usb-bluetooth-5-3-adapter-guide-india-2026",
+  "date": "2026-12-22",
+  "status": "discovered",
+  "result": "ok"
+ },
+ {
+  "slug": "find-hub-tracker-tag-india-pixel-tag-vs-budget-tags-2026",
+  "date": "2026-12-22",
+  "status": "unknown",
+  "result": "ok"
+ },
+ {
+  "slug": "stand-mixer-vs-hand-mixer-atta-kneading-cake-baking-india",
+  "date": "2026-12-22",
+  "status": "discovered",
+  "result": "ok"
+ },
+ {
+  "slug": "phone-tripod-vs-selfie-stick-vs-gimbal-which-to-buy-india",
+  "date": "2026-12-22",
+  "status": "discovered",
+  "result": "ok"
+ },
+ {
+  "slug": "yoga-mat-thickness-4mm-vs-6mm-vs-8mm-eva-vs-tpe-vs-nbr-india",
+  "date": "2026-12-22",
+  "status": "discovered",
+  "result": "ok"
+ },
+ {
+  "slug": "garment-steamer-vs-steam-iron-which-to-buy-india",
+  "date": "2026-12-22",
+  "status": "unknown",
+  "result": "ok"
+ },
+ {
+  "slug": "on-ear-vs-over-ear-headphones-which-to-buy-india",
+  "date": "2026-12-22",
+  "status": "discovered",
+  "result": "ok"
+ },
+ {
+  "slug": "robot-vacuum-vs-stick-vacuum-which-to-buy-india",
+  "date": "2026-12-22",
+  "status": "unknown",
+  "result": "ok"
+ },
+ {
+  "slug": "quartz-vs-automatic-vs-solar-watch-which-to-buy-india",
+  "date": "2026-12-22",
+  "status": "discovered",
+  "result": "ok"
  }
 ]
