@@ -1,4 +1,4 @@
-async (page) => { const slugs=["rat-trap-cage-vs-glue-pad-vs-poison-humane-home-india-2026","inner-lid-vs-outer-lid-pressure-cooker-which-to-buy-india-2026","baby-walker-vs-push-walker-india-which-is-safer","steel-vs-glass-vs-insulated-lunch-box-office-school-india","motorised-vs-manual-recliner-sofa-india-2026","belt-size-guide-leather-vs-pu-vs-canvas-india","hair-straightener-ceramic-vs-titanium-temperature-by-hair-type-india"];
+async (page) => { const slugs=["inner-lid-vs-outer-lid-pressure-cooker-which-to-buy-india-2026","baby-walker-vs-push-walker-india-which-is-safer","steel-vs-glass-vs-insulated-lunch-box-office-school-india","motorised-vs-manual-recliner-sofa-india-2026","belt-size-guide-leather-vs-pu-vs-canvas-india","hair-straightener-ceramic-vs-titanium-temperature-by-hair-type-india"];
 const out = [];
   const dismiss = async () => { for (const el of await page.getByRole('button', { name: 'Dismiss' }).all()) { try { if (await el.isVisible()) await el.click({ timeout: 3000 }); } catch {} } };
   for (const s of slugs) {
