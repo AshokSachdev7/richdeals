@@ -25,7 +25,7 @@ auto-expire after 7 days). To recreate: paste "recreate all crons from
 5. AI-OVERVIEW · weekly Wed @ 11:09 (`9 11 * * 3`) — probe money queries for AI citations (claude-seo:seo-geo).
 6. SEO-AUDIT-FIX · daily @ 05:28 (`28 5 * * *`) — full-site qiaomu-seo audit across all page types + apply safe on-page fixes (full permission / CEO mode) + deploy + freshness ping. Ask before money/creds/prod-delete/paid-data/outside-posting.
 
-7. GSC-REQUEST-INDEX · daily @ 10:17 (`17 10 * * *`). Request indexing for 10 never-requested guides through the GSC UI (Playwright richDeals profile, logged into GSC; flow in memory `gsc-request-indexing-ui`). Pick in-season and newest guides first, then evergreen "vs" and "which to buy" posts. Skip any slug in `data/gsc-requested.json`, append each result there with the date, stop on a quota error, and write `reports/gsc-reqindex-<date>.md`.
+7. GSC-REQUEST-INDEX · daily @ 11:07 (`7 11 * * *`; moved 12-23 from 10:17 because the rolling 24h quota had not cleared). Request indexing for 10 never-requested guides through the GSC UI (Playwright richDeals profile, logged into GSC; flow in memory `gsc-request-indexing-ui`). Pick in-season and newest guides first, then evergreen "vs" and "which to buy" posts. Skip any slug in `data/gsc-requested.json`, append each result there with the date, stop on a quota error, and write `reports/gsc-reqindex-<date>.md`.
 
 North star: clicks from Search Console (wire GSC when possible). Once ~30 blog
 pages live + on-page saturated → shift energy to off-site REACH (reviews,

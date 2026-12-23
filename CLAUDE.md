@@ -173,7 +173,7 @@ die when the Claude session exits and auto-expire after 7 days. The roster
 + CEO audit (`47 * * * *`), AI-OVERVIEW (`9 11 * * 3`), SEO-AUDIT-FIX daily
 (`28 5 * * *` — full-site qiaomu-seo audit + apply safe on-page fixes with full
 permission/CEO mode + deploy + freshness ping; asks before money/creds/prod-delete/paid-data/outside-posting),
-GSC-REQUEST-INDEX daily (`17 10 * * *` — GSC UI Request indexing for 10 never-requested
+GSC-REQUEST-INDEX daily (`7 11 * * *` — GSC UI Request indexing for 10 never-requested
 guides via the logged-in Playwright profile, log in `data/gsc-requested.json`).
 
 **When the owner says "restore all crons" (or "recreate all crons"):** read
