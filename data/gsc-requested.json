@@ -481,5 +481,11 @@
   "date": "2026-12-22",
   "status": "discovered",
   "result": "ok"
+ },
+ {
+  "slug": "rat-trap-cage-vs-glue-pad-vs-poison-humane-home-india-2026",
+  "date": "2026-12-23",
+  "status": "unknown",
+  "result": "ok"
  }
 ]
