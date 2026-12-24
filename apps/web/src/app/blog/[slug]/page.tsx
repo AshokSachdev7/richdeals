@@ -8,7 +8,7 @@ import BlogCard from "@/components/BlogCard";
 import JsonLd from "@/components/JsonLd";
 import LazyImage from "@/components/LazyImage";
 import { SITE_NAME, absUrl } from "@/lib/site";
-import { readTime, postCategory, postCover, relatedPosts, NOINDEX_POSTS } from "@/lib/blog";
+import { readTime, postCategory, postCover, relatedPosts, postNeighbours, NOINDEX_POSTS } from "@/lib/blog";
 
 // force-dynamic: ISR/on-demand revalidation is structurally broken on this app
 // (web /api/revalidate shadowed by the /api→NestJS ingress), so revalidate=300
@@ -173,7 +173,8 @@ export default async function BlogPostPage({ params }: Props) {
 
   const date = new Date(post.publishedAt).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
   const cover = postCover(post);
-  const related = relatedPosts(post, all.items, 3);
+  const related = relatedPosts(post, all.items, 6);
+  const { newer, older } = postNeighbours(post, all.items);
 
   return (
     <article className="mx-auto max-w-3xl">
@@ -256,6 +257,24 @@ export default async function BlogPostPage({ params }: Props) {
             ))}
           </div>
         </section>
+      )}
+
+      {/* Older / newer chain: every guide gets >=2 inbound links */}
+      {(older || newer) && (
+        <nav className="mt-10 grid gap-4 border-t border-gray-200 pt-6 sm:grid-cols-2" aria-label="More guides">
+          {older && (
+            <Link href={`/blog/${older.slug}`} className="rounded-xl border border-gray-200 p-4 transition hover:border-brand">
+              <span className="text-xs font-bold uppercase tracking-wide text-gray-500">Previous guide</span>
+              <span className="mt-1 block font-semibold text-ink">{older.title}</span>
+            </Link>
+          )}
+          {newer && (
+            <Link href={`/blog/${newer.slug}`} className="rounded-xl border border-gray-200 p-4 text-right transition hover:border-brand sm:col-start-2">
+              <span className="text-xs font-bold uppercase tracking-wide text-gray-500">Next guide</span>
+              <span className="mt-1 block font-semibold text-ink">{newer.title}</span>
+            </Link>
+          )}
+        </nav>
       )}
     </article>
   );
