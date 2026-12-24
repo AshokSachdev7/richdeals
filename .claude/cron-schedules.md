@@ -27,6 +27,13 @@ auto-expire after 7 days). To recreate: paste "recreate all crons from
 
 7. GSC-REQUEST-INDEX · daily @ 11:07 (`7 11 * * *`; moved 12-23 from 10:17 because the rolling 24h quota had not cleared). Request indexing for 10 never-requested guides through the GSC UI (Playwright richDeals profile, logged into GSC; flow in memory `gsc-request-indexing-ui`). Pick in-season and newest guides first, then evergreen "vs" and "which to buy" posts. Skip any slug in `data/gsc-requested.json`, append each result there with the date, stop on a quota error, and write `reports/gsc-reqindex-<date>.md`.
 
+8. SEO-GROWTH · every 3h @ :19 (`19 */3 * * *`; added 2026-12-24, owner: "24*7 work kar, SEO AEO GEO strong, traffic chahiye"). Rotates by IST hour (00/12 = A, 03/15 = B, 06/18 = C, 09/21 = D):
+   A. **Striking distance**: GSC 28d query x page (gsc-pull.mjs). Queries at pos 5-30 with impressions >= 3. For the top 3 pages, tighten the seoTitle, one H2 and one FAQ toward the exact query (white-hat, real facts only). Update the post, then indexnow-ping.mjs.
+   B. **CTR fix**: pages with impr >= 20 and CTR < 1%. Rewrite seoTitle (<= 60) and seoDesc (150-160) to match the top query. Max 5 per tick.
+   C. **Internal links**: run `node apps/api/scripts/internal-links-audit.cjs` and fix every broken or redirected body link. Add up to 10 contextual in-body links from posts that have GSC impressions to topically related weak posts. After deploys, run `internal-links-verify.mjs`: live orphans must stay 0.
+   D. **GEO/AEO**: 3 posts with impressions get the .claude/geo-rewrite-playbook.md pass (answer-first intro, question H2s, FAQ). Then write a backlink-prospect list (Indian shopping/tech blogs, directories) to the report. NEVER post or sign up outside; that is owner-gated.
+   Every tick: reports/seo-growth-<date><letter>.md (ls first), commit + push; deploy only if code changed. Never publish new posts here (CONTENT-SEO owns cadence).
+
 North star: clicks from Search Console (wire GSC when possible). Once ~30 blog
 pages live + on-page saturated → shift energy to off-site REACH (reviews,
 roundups) per playbook §5 — that's where AI-citation growth comes from.
