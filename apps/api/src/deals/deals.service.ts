@@ -96,8 +96,26 @@ export class DealsService {
       where: { slug, status: { in: ['LIVE', 'EXPIRED'] } },
       include: dealInclude,
     });
-    if (!deal) throw new NotFoundException('Deal not found');
-    return toDealDTO(deal);
+    if (deal) return toDealDTO(deal);
+    // Old/renamed slugs (bulk upsert rewrites slugs; GSC still crawls the old
+    // ones → 404). Resolve to the current row so the web 301s to it.
+    const moved = await this.findMovedSlug(slug);
+    if (!moved) throw new NotFoundException('Deal not found');
+    return toDealDTO(moved);
+  }
+
+  // ponytail: unique-match heuristic (ASIN-ish tail, then 4-word prefix); ambiguous → 404.
+  private async findMovedSlug(slug: string) {
+    const live = { status: { in: ['LIVE', 'EXPIRED'] as ('LIVE' | 'EXPIRED')[] } };
+    const tail = slug.split('-').filter(Boolean).pop() || '';
+    if (/^b0[a-z0-9]{4,8}$/i.test(tail)) {
+      const r = await this.prisma.deal.findMany({ where: { ...live, productId: { startsWith: tail.toUpperCase() } }, include: dealInclude, take: 2 });
+      if (r.length === 1) return r[0];
+    }
+    const words = slug.split('-').filter(Boolean);
+    if (words.length < 4) return null;
+    const r = await this.prisma.deal.findMany({ where: { ...live, slug: { startsWith: words.slice(0, 4).join('-') } }, include: dealInclude, take: 2 });
+    return r.length === 1 ? r[0] : null;
   }
 
   // Create or update a deal from an ingest payload. Idempotent on

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import ProductImage from "@/components/ProductImage";
 import { getDeal, getDeals, getTopDealSlugs, getPostIndex } from "@/lib/api";
@@ -113,6 +113,8 @@ export default async function DealPage({ params }: Props) {
   const { dealSlug } = await params;
   const deal = await getDeal(dealSlug);
   if (!deal) notFound();
+  // Renamed slug resolved by the API → 308 to the live URL (GSC 404 fix).
+  if (deal.slug !== decodeURIComponent(dealSlug)) permanentRedirect(`/${deal.slug}`);
 
   const discount = discountOf(deal);
   const expired = deal.status === "EXPIRED";

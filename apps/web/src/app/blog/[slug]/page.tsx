@@ -8,7 +8,7 @@ import BlogCard from "@/components/BlogCard";
 import JsonLd from "@/components/JsonLd";
 import LazyImage from "@/components/LazyImage";
 import { SITE_NAME, absUrl } from "@/lib/site";
-import { readTime, postCategory, postCover, relatedPosts } from "@/lib/blog";
+import { readTime, postCategory, postCover, relatedPosts, NOINDEX_POSTS } from "@/lib/blog";
 
 // force-dynamic: ISR/on-demand revalidation is structurally broken on this app
 // (web /api/revalidate shadowed by the /api→NestJS ingress), so revalidate=300
@@ -84,6 +84,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: metaTitle.length > 48 ? { absolute: metaTitle } : metaTitle,
     description,
     alternates: { canonical },
+    ...(NOINDEX_POSTS.has(post.slug) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       locale: "en_IN",
       siteName: SITE_NAME,

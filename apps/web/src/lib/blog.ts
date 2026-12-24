@@ -82,3 +82,15 @@ export function postCover(post: PostDTO): Cover {
   if (post.coverImage) return { type: "image", src: post.coverImage, category };
   return { type: "gradient", gradient: GRADIENTS[hash(post.slug) % GRADIENTS.length], category };
 }
+
+// YMYL off-niche posts (loans/insurance/investing/jobs) on a deals site with no
+// finance E-E-A-T drag site-wide quality; GSC had them "crawled - not indexed".
+// noindex,follow + out of the sitemap (2026-12-24). Blogger must not write more.
+export const NOINDEX_POSTS = new Set([
+  "best-health-insurance-plans-india-2026",
+  "instant-personal-loan-apps-india-2026",
+  "term-insurance-india-2026-cover-cheapest-plans",
+  "invest-first-10000-rupees-india-2026",
+  "best-ways-students-earn-money-online-india-2026",
+  "part-time-jobs-from-home-without-investment-india-2026",
+]);
