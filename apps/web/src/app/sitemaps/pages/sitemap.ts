@@ -7,7 +7,7 @@ import { BEST_TOPICS } from "@/lib/best";
 import { hasStoreSeo } from "@/lib/store-seo";
 
 // Child of the /sitemap.xml index: hubs, guides, stores, categories, compares.
-// Deals and blog posts live in their own children (sitemaps/deals, sitemaps/blog)
+// Blog posts live in sitemaps/blog (the only child in the index since 2026-12-07; deals child deleted 2026-12-24)
 // so GSC reports indexing per page type.
 export const revalidate = 1800;
 

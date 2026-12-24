@@ -109,7 +109,7 @@ cited by AI answer engines:
 
 Site-wide AEO/GEO: `robots.ts` explicitly allows all AI crawlers (GPTBot,
 ClaudeBot, PerplexityBot, Google-Extended, etc.); `/llms.txt` +
-`/llms-full.txt` route handlers; sitemap index = BLOG ONLY since 2026-12-07 (owner directive, commit 8ba6838; blog child leads with /guides + /blog hubs; the pages + deals children still exist at their URLs but are no longer listed in the index — deals child = TOP-100 indexable only, other deal pages `noindex,follow` by design) + IndexNow (key
+`/llms-full.txt` route handlers (GUIDES ONLY since 2026-12-24, no deal/store/category lists — never add them back); sitemap index = BLOG ONLY since 2026-12-07 (owner directive, commit 8ba6838; blog child leads with /guides + /blog hubs; the pages child still exists unlisted; the DEALS child was DELETED 2026-12-24, owner: deals out of sitemap + llms, they read as junk. Top-100 deal pages stay `index` via `dealIndexable()`, the rest `noindex,follow`) + IndexNow (key
 `33f3a9d63ca15676bbd90586ea80e65f`) pinged to api.indexnow.org + Bing.
 
 ## Telegram deal sourcing (multi-group)
@@ -207,12 +207,12 @@ fabricated facts — the playbook lists the black-hat blocklist). Spawn the
      slugs (blogs already ping via `insert-blog-mdmeta.mjs` — deals do NOT,
      because `RevalidateService.submitIndexNow()` no-ops unless `WEB_URL` is
      https and `INDEXNOW_KEY` is set, and the local `.env` has neither).
-  2. `sitemap.xml` carries the batch — it is ISR `revalidate = 1800`, so
+  2. (posts only — deals are NOT in any sitemap since 2026-12-24) `sitemap.xml` carries the batch — it is ISR `revalidate = 1800`, so
      worst case is 30 min stale, never manually regenerated. If a new STATIC
      route was added, it must be appended to `staticRoutes` in
      `apps/web/src/app/sitemaps/pages/sitemap.ts` by hand (dynamic post/store/category; deals = top-100 only, see above
      URLs come from the API automatically).
-  3. `llms.txt` carries the batch — `force-dynamic`, rebuilt per request off
+  3. (posts only — llms files list guides only since 2026-12-24) `llms.txt` carries the batch — `force-dynamic`, rebuilt per request off
      `getDeals()`/`getPosts()`/`getStores()`/`getCategories()`. It only goes
      stale if a new hub page is added and not linked in
      `apps/web/src/app/llms.txt/route.ts`.
