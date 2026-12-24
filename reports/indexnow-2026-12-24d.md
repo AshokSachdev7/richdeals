@@ -8,4 +8,4 @@ Window: last 6h. Deals are taken by createdAt + PriceHistory rows only (updatedA
 - 6 posts created/updated: honeycomb vs wood wool cooler pad (new), 2 CTR-fix posts, 4 posts that got contextual links (overlaps merged)
 - 62 unique slugs, plus hubs: `/`, `/offers`, `/sitemap.xml`, `/blog`, `/guides`, `/sitemaps/blog/sitemap.xml`, `/llms.txt`, `/llms-full.txt`
 
-CEO audit: prod 200, LIVE/PENDING/null-price/image as below, posts 12-24 = 3, nothing unpushed.
+CEO audit: prod 200, LIVE 18,677, PENDING 0, null price/image 0, posts 12-24 = 3, broadcast cursor = DB max 19330, nothing unpushed.
