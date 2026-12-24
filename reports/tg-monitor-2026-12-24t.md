@@ -11,4 +11,4 @@ Sidebar read, 13 groups. **Pushed 1 LIVE (`201 count 1 []`).** IndexNow HTTP 200
 | SB Loots | Number Navo Buds X1 (Myntra 46406193) | ₹599 / ₹3,999 = 85%, but the page says "80% OFF" | skipped, inconsistent |
 | Others | Rogerkart Onida, Bella Vita, AB cups, Amazon Pay | already seen | — |
 
-CEO audit: prod 200, LIVE / PENDING / null counts and broadcast cursor below are all clean.
+CEO audit: prod 200, LIVE 18,678, PENDING 0, null price/image 0, posts 12-24 = 3, broadcast cursor 19330 vs DB max 19331 (external cron lag).
