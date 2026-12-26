@@ -35,19 +35,19 @@ export const STORE_SEO: Record<string, StoreSeo> = {
   },
   flipkart: {
     domain: "flipkart.com",
-    seoTitle: "Flipkart Offers Today — Deals & Coupons Live Now",
+    seoTitle: "Flipkart Offers Today: Is 99% Off Real? Live Deals",
     seoDesc:
-      "Flipkart offers today, verified and updated daily. Browse the biggest live Flipkart deals, discount coupons and how to stack bank offers and SuperCoins.",
+      "Flipkart offers today, with the price checked when each deal is posted. See what discounts are really live, why 99% off is rare, and how to stack bank offers.",
     intro: [
-      "Flipkart offers today are collected on this page so you see the genuine discounts first: every deal is a live Flipkart listing with the current price and percentage off read straight from the product page and refreshed through the day. You skip the inflated struck-through MRPs and get the markdowns that are actually worth buying right now.",
-      "To squeeze the most out of a Flipkart deal, combine it with a running bank or card offer at checkout and redeem SuperCoins where they apply. The sharpest deals — flash prices and sale-event drops — go out of stock fast, so the price you see today is the one to act on.",
+      "Flipkart offers today are collected on this page, newest first. Each deal links to one Flipkart product, with the price we saw when we posted it. Looking for 99% off? When we counted on 27 December 2026, none of our 775 live Flipkart deals was 95% off or more. The highest was 94% off the listed MRP, and most were at least 50% off.",
+      "To pay less on a Flipkart deal, check for a bank or card offer at checkout and use SuperCoins where they apply. Prices and stock change quickly, so confirm the amount on Flipkart before you pay.",
     ],
     faqs: [
-      { q: "What are the best Flipkart offers today?", a: "The best Flipkart offers today are the deals with a real discount off the true selling price. This page ranks the top live Flipkart deals by verified discount and refreshes daily, so the biggest genuine markdowns show first." },
-      { q: "How do I get a Flipkart discount coupon?", a: "Flipkart discounts usually come as on-page offers, bank and card offers at checkout, and SuperCoin redemptions rather than typed codes. The deals here already show the live discounted price, and any extra offer appears on the Flipkart product page." },
-      { q: "Does Flipkart have offers every day?", a: "Yes. Flipkart runs daily deals plus larger sale events like the Big Billion Days and Flipkart Freedom Sale. We track the everyday live deals here so you don't have to wait for a sale to save." },
-      { q: "How can I save more on Flipkart?", a: "Stack the deal price with a bank or card offer, redeem SuperCoins, and buy during a sale event when discounts are deepest. Checking daily catches flash prices before they sell out." },
-      { q: "Are these Flipkart prices updated today?", a: "Yes — each price is pulled from the live Flipkart listing and refreshed through the day. Confirm the final price on the product page at checkout, since Flipkart prices can change quickly." },
+      { q: "Is there a Flipkart offer today with 99% off?", a: "We have not found one among our live deals. On 27 December 2026 we had 775 live Flipkart deals and the highest discount was 94% off the listed MRP. Treat a 99% off claim with care: check that the link opens flipkart.com, and compare the final price with other stores, because a high MRP can make any discount look bigger." },
+      { q: "Which Flipkart deals cost ₹99 or less?", a: "A few do, mostly small items such as stationery, soap and gas lighters. Set Sort by to Price: Low to High on this page to see the cheapest Flipkart deals first. Delivery charges can apply on low-value orders, so check the total at checkout." },
+      { q: "What are the best Flipkart offers today?", a: "Set Sort by to Biggest Discount on this page to see the highest percentages first. The percentage is measured against the listed MRP, so compare the selling price with other stores before you decide." },
+      { q: "How do I get a Flipkart discount coupon?", a: "Flipkart discounts usually come as on-page offers, bank and card offers at checkout, and SuperCoin redemptions rather than typed codes. Any extra offer appears on the Flipkart product page." },
+      { q: "Are these Flipkart prices updated today?", a: "Not always. We check the price when we post a deal and correct it when we find a change, but older deals can drift. Confirm the final price on Flipkart before you pay." },
     ],
   },
   myntra: {
