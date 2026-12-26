@@ -97,6 +97,13 @@ export function affiliate(finalUrl) {
     const page = `https://www.myntra.com/${myn[1]}`;
     return { store: 'Myntra', productId: myn[1], affiliateUrl: inr(page), page };
   }
+  // Ajio: key on the <id>_<colour> code, same as the live rows. The path hash below
+  // never matched them, and /<name>/p/<code> and /p/<code> hashed differently.
+  const ajio = /ajio\.com/.test(h) && u.pathname.match(/\/p\/(\d+(?:_\w+)?)\/?$/);
+  if (ajio) {
+    const page = `https://www.ajio.com/p/${ajio[1]}`;
+    return { store: 'Ajio', productId: ajio[1].toLowerCase(), affiliateUrl: cue(page), page };
+  }
   const clean = `${u.origin}${u.pathname}${u.search.replace(/[?&](utm_[^&]*|affid|affiliate_id|affExtParam\d|ascsubtag|tag|ref|social_share|cjdata|gad_[^&]*|gbraid|click_id|pwsvid|sessionid|sid)=[^&]*/g, '').replace(/^[?&]+$/, '').replace(/^&/, '?')}`;
   const name = h.split('.')[0].replace(/^(m|www|shop)$/, h.split('.')[1] || h);
   return {
