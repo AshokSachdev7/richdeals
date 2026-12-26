@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPosts } from "@/lib/api";
-import { absUrl, SITE_NAME, RICH_SNIPPETS } from "@/lib/site";
+import { absUrl, RICH_SNIPPETS } from "@/lib/site";
 import POST_REDIRECTS from "../../../post-redirects.json";
 
 // Flat archive of every buying guide (owner 2026-12-07). GSC showed most posts "URL is unknown to
@@ -10,7 +10,7 @@ import POST_REDIRECTS from "../../../post-redirects.json";
 export const revalidate = 1800;
 
 export const metadata: Metadata = {
-  title: `All Buying Guides — ${SITE_NAME}`,
+  title: "All Buying Guides & Product Comparisons",
   description: "Every RichDeals buying guide and product comparison for Indian shoppers, in one list: appliances, gadgets, home, kitchen, beauty and more.",
   alternates: { canonical: absUrl("/guides") },
   robots: { index: true, follow: true, ...RICH_SNIPPETS },
