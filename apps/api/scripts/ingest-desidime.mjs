@@ -34,13 +34,15 @@ function cards(html) {
     const id = (b.match(/data-gtm-deal-id="(\d+)"/) || [])[1];
     const store = (b.match(/data-gtm-store="([^"]*)"/) || [])[1];
     const slug = (b.match(/data-permalink="\/?deals\/([a-z0-9-]+)"/) || [])[1];
-    const title = dec((b.match(/class="custom-card-title[^"]*"[^>]*>\s*<a [^>]*>([\s\S]*?)<\/a>/) || [])[1]);
+    // "[Apply 25% Coupon] Real Product" is a real product; left in, JUNK's "coupon" drops it
+    const rawTitle = dec((b.match(/class="custom-card-title[^"]*"[^>]*>\s*<a [^>]*>([\s\S]*?)<\/a>/) || [])[1]);
+    const [, coupon, title] = (rawTitle || '').match(/^(?:\[(Apply [^\]]*coupon[^\]]*)\]\s*)?([\s\S]*)$/i);
     // desidime mirrors the marketplace image and keeps its id in the filename
     const img = (b.match(/src="https:\/\/cdn\d\.desidime\.com\/topics\/photos\/\d+\/[a-z]+\/([A-Za-z0-9+-]+?)(?:\._[A-Z]{2}\d+_)?\.jpg/) || [])[1];
     const buy = (b.match(/href="(https:\/\/visit\.desidime\.com\/visit\/[^"]+)"/) || [])[1];
     const price = num((b.match(/font-bold text-primary mr-2">\s*₹\s*([\d,]+)/) || [])[1]);
     const mrp = num((b.match(/line-through[^>]*>₹\s*([\d,]+)/) || [])[1]);
-    return { id, slug, title, store, img, buy, price, mrp };
+    return { id, slug, title, coupon, store, img, buy, price, mrp };
   }).filter((c) => c.id && c.buy && c.title);
 }
 
