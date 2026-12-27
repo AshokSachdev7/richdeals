@@ -38,7 +38,7 @@ Posts came from CoolzTricks and SB Loots; 17 links were resolved. Prices were re
 - `/`, `/offers`, `/blog`, `/sitemap.xml`, `/feed.xml`, `/llms.txt`, `/api/deals`: all 200.
 - Deals: 19,020 live, 539 expired, 0 pending, 0 live without a price or image.
 - Posts: 2 so far today, 3 yesterday, 578 in total. None is missing a cover or SEO fields.
-- Broadcast cursor 19706, newest deal id 19709: the 3 new deals are waiting for the external broadcast job.
+- Broadcast cursor 19709 (re-read after the audit), equal to the newest deal id: the 3 new deals have been processed by the broadcast job.
 - Session crons 11 of 11. Unpushed commits before this report: 0.
 
 ## Open
