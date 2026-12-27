@@ -523,5 +523,71 @@
   "date": "2026-12-23",
   "status": "discovered",
   "result": "ok"
+ },
+ {
+  "slug": "drill-machine-for-home-corded-vs-cordless-impact-drill-india",
+  "date": "2026-12-27",
+  "status": "unknown",
+  "result": "ok"
+ },
+ {
+  "slug": "room-heater-electricity-consumption-units-per-hour-bill-india",
+  "date": "2026-12-27",
+  "status": "discovered",
+  "result": "ok"
+ },
+ {
+  "slug": "quartz-vs-halogen-vs-carbon-heater-difference-india",
+  "date": "2026-12-27",
+  "status": "unknown",
+  "result": "ok"
+ },
+ {
+  "slug": "electric-blanket-safe-overnight-power-use-how-to-choose-india",
+  "date": "2026-12-27",
+  "status": "discovered",
+  "result": "ok"
+ },
+ {
+  "slug": "geyser-size-guide-litres-by-family-bathroom-india",
+  "date": "2026-12-27",
+  "status": "discovered",
+  "result": "ok"
+ },
+ {
+  "slug": "bean-bag-size-guide-how-many-kg-beans-xl-xxl-xxxl-india",
+  "date": "2026-12-27",
+  "status": "discovered",
+  "result": "ok"
+ },
+ {
+  "slug": "vegetable-chopper-size-guide-string-push-electric-india",
+  "date": "2026-12-27",
+  "status": "discovered",
+  "result": "ok"
+ },
+ {
+  "slug": "car-phone-holder-magnetic-vs-clamp-vs-vent-india",
+  "date": "2026-12-27",
+  "status": "discovered",
+  "result": "ok"
+ },
+ {
+  "slug": "electric-egg-boiler-water-measure-timing-guide-india",
+  "date": "2026-12-27",
+  "status": "discovered",
+  "result": "ok"
+ },
+ {
+  "slug": "comforter-vs-quilt-vs-dohar-vs-blanket-gsm-guide-india",
+  "date": "2026-12-27",
+  "status": "unknown",
+  "result": "ok"
+ },
+ {
+  "slug": "best-room-heaters-india-winter-guide",
+  "date": "2026-12-27",
+  "status": "indexed",
+  "result": "already indexed, not requested"
  }
 ]
