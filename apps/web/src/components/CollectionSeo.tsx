@@ -80,9 +80,9 @@ export default function CollectionSeo({
               </strong>
               {range}
               {stats.maxDisc != null ? `, with discounts up to ${stats.maxDisc}% off` : ""}
-              {stats.topStore ? ` (most from ${stats.topStore})` : ""}. Prices are pulled from each
-              store&apos;s live listing and refresh through the day, so compare across stores and
-              stack a bank or card offer at checkout to save the most.
+              {stats.topStore ? ` (most from ${stats.topStore})` : ""}. Each price was
+              checked on the store&apos;s page when the deal was listed, so confirm it at checkout,
+              compare across stores and add a bank or card offer where one applies.
             </p>
             {/* At-a-glance stat chips — reinforce the numbers without re-fabricating */}
             <dl className="mt-4 flex flex-wrap gap-2">

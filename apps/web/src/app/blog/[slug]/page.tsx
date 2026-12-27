@@ -241,7 +241,7 @@ export default async function BlogPostPage({ params }: Props) {
       {/* CTA */}
       <div className="mt-12 rounded-2xl bg-gradient-to-br from-brand to-brand-dark p-8 text-center text-white">
         <p className="font-display text-xl font-bold">Ready to save?</p>
-        <p className="mt-1 text-sm text-white/85">Browse today&apos;s handpicked deals — verified prices, updated every few minutes.</p>
+        <p className="mt-1 text-sm text-white/85">Browse today&apos;s handpicked deals — prices checked when listed, new ones added through the day.</p>
         <Link href="/" className="mt-4 inline-flex rounded-lg bg-white px-6 py-2.5 text-sm font-bold text-brand shadow-sm transition hover:bg-gray-50">
           See Live Deals
         </Link>

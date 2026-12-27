@@ -24,7 +24,7 @@ const TABS: { key: DealFeed; label: string }[] = [
 ];
 
 const HEADINGS: Record<DealFeed, { title: string; sub: string }> = {
-  super: { title: "Super Deals — Today's Biggest Loot", sub: "Handpicked lowest-price steals, refreshed all day." },
+  super: { title: "Super Deals — Today's Biggest Loot", sub: "Handpicked big discounts, new ones added all day." },
   hot: { title: "Hot Deals", sub: "Trending right now across Amazon, Flipkart & more." },
   latest: { title: "Latest Deals", sub: "Freshly added drops, newest first." },
 };
@@ -32,22 +32,22 @@ const HEADINGS: Record<DealFeed, { title: string; sub: string }> = {
 const VALUE_PROPS: { title: string; body: string; icon: React.ReactNode }[] = [
   {
     title: "Verified, not spammed",
-    body: "Every deal is checked for a real, working discount before it goes live. No dead links, no fake MRPs.",
+    body: "We check the price and the product link before a deal goes live, and mark it expired when we find it has ended.",
     icon: <path d="M9 12.5l2 2 4-4.5M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" />,
   },
   {
-    title: "Live prices",
-    body: "Prices pulled straight from the store, so what you see is what you pay at checkout.",
+    title: "Prices from the store page",
+    body: "Each price is the one we saw on the store page when we listed the deal. Prices move, so confirm it before you pay.",
     icon: <path d="M4 15l4-4 3 3 5-6M3 20h18" />,
   },
   {
-    title: "Updated every few minutes",
-    body: "Fresh loot drops around the clock. New deals land the moment they go live.",
+    title: "New deals through the day",
+    body: "New deals are added through the day and the newest ones come first.",
     icon: <path d="M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z" />,
   },
   {
     title: "Best of every store",
-    body: "Amazon, Flipkart and 100+ Indian stores in one feed — handpicked, never auto-dumped.",
+    body: "Amazon, Flipkart and 100+ Indian stores in one feed, one product per deal.",
     icon: <path d="M4 7h16l-1 5H5zM5 12v8h14v-8M9 20v-4h6v4" />,
   },
 ];

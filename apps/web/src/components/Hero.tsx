@@ -15,7 +15,7 @@ const CHIPS: { label: string; href: string }[] = [
 const STATS: { value: string; label: string; tint: string; tintBg: string; icon: React.ReactNode }[] = [
   { value: "2,400+", label: "live deals", tint: "text-brand-dark", tintBg: "bg-brand/10", icon: <path d="M13 2 3 14h7l-1 8 10-12h-7z" /> },
   { value: "100+", label: "stores", tint: "text-savings-dark", tintBg: "bg-savings/15", icon: <path d="M4 7h16l-1 5H5zM5 12v8h14v-8M9 20v-4h6v4" /> },
-  { value: "Every few min", label: "fresh drops", tint: "text-green-700", tintBg: "bg-green-100", icon: <path d="M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z" /> },
+  { value: "Every day", label: "new deals", tint: "text-green-700", tintBg: "bg-green-100", icon: <path d="M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z" /> },
 ];
 
 // Product-first hero: brand-red gradient wash + faint grid texture, copy left,
@@ -59,7 +59,7 @@ export default async function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
             </span>
-            Live prices · updated every few minutes
+            New deals added through the day
           </span>
 
           <h1 className="mt-2.5 font-display text-2xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-[1.9rem]">
@@ -70,7 +70,7 @@ export default async function Hero() {
             </span>
           </h1>
           <p className="mt-2 max-w-lg text-sm leading-snug text-gray-600">
-            Real, working discounts from Amazon, Flipkart &amp; 100+ Indian stores — live prices, zero junk.
+            Real, working discounts from Amazon, Flipkart &amp; 100+ Indian stores, price-checked when listed.
           </p>
 
           <div className="mt-3.5 flex flex-wrap gap-2">

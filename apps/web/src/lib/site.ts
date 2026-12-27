@@ -248,7 +248,7 @@ export function dealSummary(
 
   if (cat) {
     parts.push(
-      `It sits in our ${cat} section, alongside other verified ${cat.toLowerCase()} offers refreshed through the day.`,
+      `It sits in our ${cat} section, alongside other ${cat.toLowerCase()} offers, each price-checked when listed.`,
     );
   }
 
@@ -299,7 +299,7 @@ export function dealFaq(
       ? expired
         ? `${name} was last tracked at ${price}${cheaper} on ${store}. That offer has ended, so the current price on the ${store} listing will be higher — the figure is kept here for price reference.`
         : `${name} is available for ${price}${cheaper} through the ${SITE_NAME} ${store} link. Prices change quickly during sales, so confirm the live price before you order.`
-      : `Tap Get Deal to see the current live price of ${name} on ${store}. ${SITE_NAME} always links to the latest marketplace price.`,
+      : `Tap Get Deal to see the current live price of ${name} on ${store}. The link opens the product page on ${store}.`,
   });
 
   // Category-specific question(s) — the ones buyers actually search for that
@@ -380,12 +380,12 @@ export function dealFaq(
   if (disc != null && disc >= 50) {
     faqs.push({
       q: `Is this ${disc}% discount on ${name} genuine?`,
-      a: `${SITE_NAME} lists the live ${store} price, and real discounts do reach this range during sales. Still, always sanity-check the current price against the usual selling price — a genuine deal beats the recent typical price, not just an inflated MRP.`,
+      a: `${SITE_NAME} lists the ${store} price we saw at our last check, and real discounts do reach this range during sales. Still, always sanity-check the current price against the usual selling price — a genuine deal beats the recent typical price, not just an inflated MRP.`,
     });
   } else {
     faqs.push({
       q: `Is ${price ? `${price} ` : "this "}the best price for ${name}?`,
-      a: `It is among the best live prices we have tracked for ${name} on ${store}. Prices fluctuate, so compare the current figure and apply any coupon before buying.`,
+      a: `We can only vouch for the price we saw on ${store} at our last check, not that it is the lowest anywhere. Prices fluctuate, so compare the current figure with other stores and apply any coupon before buying.`,
     });
   }
 
@@ -477,7 +477,7 @@ export function collectionFaq(
 
   faqs.push({
     q: `How many ${name} deals are live right now?`,
-    a: `${SITE_NAME} is tracking ${stats.count} verified ${name} deal${stats.count === 1 ? "" : "s"} ${scope}${range}. The list refreshes through the day as prices change, so the count and prices you see are the current live ones, not cached figures.`,
+    a: `${SITE_NAME} is tracking ${stats.count} verified ${name} deal${stats.count === 1 ? "" : "s"} ${scope}${range}. Each price was checked when the deal was listed and older ones can drift, so confirm the amount on the store page before you pay.`,
   });
 
   if (stats.maxDisc != null) {

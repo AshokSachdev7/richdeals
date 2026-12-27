@@ -117,7 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </span>
               </Link>
               <p className="mt-4 max-w-xs leading-relaxed text-gray-500">
-                {SITE_TAGLINE}. Handpicked, verified deals with live prices from Amazon, Flipkart &amp; 100+ Indian stores — updated all day.
+                {SITE_TAGLINE}. Handpicked deals from Amazon, Flipkart &amp; 100+ Indian stores, price-checked when listed. New deals through the day.
               </p>
               <a
                 href="https://t.me/richdealsindia"

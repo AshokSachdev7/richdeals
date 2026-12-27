@@ -5,9 +5,9 @@ import JsonLd from "@/components/JsonLd";
 import { BEST_TOPICS } from "@/lib/best";
 import { SITE_NAME, absUrl, breadcrumbSchema } from "@/lib/site";
 
-const TITLE = "Best Deals Buying Guides – Live Prices Today";
+const TITLE = "Best Deals Buying Guides: What to Check First";
 const DESC =
-  "Buying guides with live deals: earbuds, smartwatches, power banks, perfumes, backpacks, mixer grinders and more. What to check before you buy, prices verified.";
+  "Buying guides with live deals: earbuds, smartwatches, power banks, perfumes, backpacks, mixer grinders and more. What to check before you buy, with prices checked when listed.";
 
 export const metadata: Metadata = {
   title: TITLE,

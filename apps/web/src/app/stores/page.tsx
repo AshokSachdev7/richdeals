@@ -10,7 +10,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "All Stores — Coupons & Deals",
-  description: `Browse verified deals and coupon codes by store — Amazon, Flipkart, Myntra, Ajio, Croma, Nykaa and 100+ Indian shops, updated daily with real prices on ${SITE_NAME}.`,
+  description: `Browse deals and coupons by store: Amazon, Flipkart, Myntra, Ajio, Croma, Nykaa and 100+ Indian shops, with prices checked when listed on ${SITE_NAME}.`,
   alternates: { canonical: absUrl("/stores") },
   openGraph: { siteName: SITE_NAME, locale: "en_IN", title: "All Stores — Coupons & Deals", description: `Browse verified deals and coupon codes by store — Amazon, Flipkart, Myntra, Ajio, Croma, Nykaa and 100+ Indian shops on ${SITE_NAME}.`, url: absUrl("/stores"), type: "website", images: [{ url: absUrl("/og.png"), width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title: "All Stores — Coupons & Deals" },

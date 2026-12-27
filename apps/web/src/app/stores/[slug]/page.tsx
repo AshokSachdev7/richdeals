@@ -30,7 +30,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const title = seo?.seoTitle ?? `${store.name} Deals, Offers & Coupons`;
   const description =
     seo?.seoDesc ??
-    `Latest ${store.name} deals, discount coupons and loot offers — verified and updated daily on ${SITE_NAME}.`;
+    `Latest ${store.name} deals, discount coupons and loot offers, price-checked when listed on ${SITE_NAME}.`;
   return {
     title,
     description,
@@ -115,20 +115,20 @@ export default async function StorePage({ params, searchParams }: Props) {
               {store.name} Deals, Offers &amp; Coupons
             </h1>
             <p className="mt-1 text-sm text-gray-500">
-              Live {store.name} prices, hand-picked and refreshed daily.
+              {store.name} deals, price-checked when listed. Newest first.
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-1 text-xs font-bold text-green-700 ring-1 ring-green-600/15">
                 <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
                   <path fillRule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.1 3.1 6.8-6.8a1 1 0 011.4 0z" clipRule="evenodd" />
                 </svg>
-                Verified daily
+                Price-checked when listed
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-brand/5 px-2.5 py-1 text-xs font-bold text-brand-dark ring-1 ring-brand/15">
                 <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
                   <path d="M10 2a1 1 0 011 1v1.06a6 6 0 014.94 4.94H17a1 1 0 110 2h-1.06A6 6 0 0111 15.94V17a1 1 0 11-2 0v-1.06A6 6 0 014.06 11H3a1 1 0 110-2h1.06A6 6 0 019 4.06V3a1 1 0 011-1z" />
                 </svg>
-                Live prices
+                Direct store links
               </span>
               <span className="inline-flex items-center rounded-full bg-savings/10 px-2.5 py-1 text-xs font-bold text-savings-dark ring-1 ring-savings/20">
                 {countLabel}
@@ -186,7 +186,7 @@ function StoreEmptyState({ name }: { name: string }) {
       </div>
       <h2 className="mt-4 font-display text-lg font-bold text-ink">No {name} deals live right now</h2>
       <p className="mx-auto mt-1 max-w-md text-sm text-gray-500">
-        We check {name} through the day — fresh markdowns land here as soon as they go live. Meanwhile, grab a verified deal from these:
+        New {name} deals appear here when we find one worth listing. Meanwhile, try these:
       </p>
       <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
         <Link
