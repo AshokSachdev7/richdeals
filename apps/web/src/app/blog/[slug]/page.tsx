@@ -16,6 +16,9 @@ import { readTime, postCategory, postCover, relatedPosts, postNeighbours, NOINDE
 // image after covers were generated. Each render is one cached API call.
 export const dynamic = "force-dynamic";
 
+const PROSE =
+  "prose prose-lg mt-8 max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:text-ink prose-h2:mt-10 prose-h2:border-l-4 prose-h2:border-brand prose-h2:pl-3 prose-h2:text-2xl prose-a:font-semibold prose-a:text-brand prose-a:no-underline hover:prose-a:underline prose-strong:text-ink prose-table:text-sm prose-th:bg-gray-50 prose-img:rounded-xl";
+
 type Props = { params: Promise<{ slug: string }> };
 
 // Writers reach for six different spellings of the same H2. Matching only
@@ -25,21 +28,22 @@ const FAQ_H2 = /^##\s+(?:quick\s+)?(?:faqs?|frequently[- ]asked[- ]questions|com
 
 // Pull Q/A pairs from the FAQ section (### question → answer) for FAQPage
 // schema + a styled accordion — big AEO/rich-result win.
-function extractFaq(md: string): { q: string; a: string }[] {
+function extractFaq(md: string): { q: string; a: string; md: string }[] {
   const i = md.search(FAQ_H2);
   if (i < 0) return [];
   // ~119 posts write questions as a bold line (`**Q?**`, answer after) instead
   // of `### Q` — normalise to headings so they get FAQPage + the accordion too.
   const sect = md.slice(i).split(/^##(?!#)/m).slice(0, 2).join("##").replace(/^\*\*([^*\n]+\?)\*\*[ \t]*/gm, "### $1\n");
   const parts = sect.split(/^###\s+/m).slice(1);
-  const out: { q: string; a: string }[] = [];
+  const out: { q: string; a: string; md: string }[] = [];
   for (const p of parts) {
     const nl = p.indexOf("\n");
     if (nl < 0) continue;
     const q = p.slice(0, nl).replace(/\\([*#_[\]])/g, "$1").trim();
     // Schema text is plain — strip **bold** and [text](url) like extractHowTo().
-    const a = p.slice(nl + 1).split(/^##\s+/m)[0].replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\\([*#_[\]])/g, "$1").trim();
-    if (q && a) out.push({ q, a });
+    const raw = p.slice(nl + 1).trim();
+    const a = raw.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\\([*#_[\]])/g, "$1").trim();
+    if (q && a) out.push({ q, a, md: raw });
   }
   return out;
 }
@@ -166,7 +170,10 @@ export default async function BlogPostPage({ params }: Props) {
     : null;
 
   // Render prose from everything BEFORE the FAQ section; FAQ shown as accordions.
-  const bodyMd = faq.length ? content.slice(0, content.search(FAQ_H2)) : content;
+  const faqAt = content.search(FAQ_H2);
+  const bodyMd = faq.length ? content.slice(0, faqAt) : content;
+  // Sections after the FAQ ("Bottom line", "Sources") render below the accordion.
+  const tailMd = faq.length ? content.slice(faqAt).split(/^(?=##(?!#))/m).slice(1).join("") : "";
   // ponytail: template already renders post.title as the page <h1>. Strip a leading
   // markdown H1 (77/208 posts lead with `# Title`) so the body doesn't emit a second one.
   const html = marked.parse(bodyMd.replace(/^\s*#\s+.*(?:\r?\n)+/, ""), { async: false }) as string;
@@ -214,7 +221,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       {/* Body */}
       <div
-        className="prose prose-lg mt-8 max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:text-ink prose-h2:mt-10 prose-h2:border-l-4 prose-h2:border-brand prose-h2:pl-3 prose-h2:text-2xl prose-a:font-semibold prose-a:text-brand prose-a:no-underline hover:prose-a:underline prose-strong:text-ink prose-table:text-sm prose-th:bg-gray-50 prose-img:rounded-xl"
+        className={PROSE}
         dangerouslySetInnerHTML={{ __html: html }}
       />
 
@@ -231,11 +238,18 @@ export default async function BlogPostPage({ params }: Props) {
                     <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </summary>
-                <p className="pb-4 text-[15px] leading-relaxed text-gray-600">{f.a}</p>
+                <div
+                  className="prose max-w-none pb-4 text-[15px] leading-relaxed text-gray-600 prose-p:my-2 prose-a:font-semibold prose-a:text-brand prose-a:no-underline hover:prose-a:underline"
+                  dangerouslySetInnerHTML={{ __html: marked.parse(f.md, { async: false }) as string }}
+                />
               </details>
             ))}
           </div>
         </section>
+      )}
+
+      {tailMd && (
+        <div className={PROSE} dangerouslySetInnerHTML={{ __html: marked.parse(tailMd, { async: false }) as string }} />
       )}
 
       {/* CTA */}
