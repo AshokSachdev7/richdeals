@@ -24,7 +24,7 @@
 - `/`, `/offers`, `/blog`, `/guides`, `/sitemap.xml`, `/feed.xml`, `/llms.txt`, `/api/deals`: all 200.
 - Deals after the change: 18,998 live, 534 expired, 0 pending, 0 live without a price or image.
 - Posts: 3 on 26 December, 2 so far on 27 December (minimum met; next blog tick 12:39 IST). No post is missing a cover or SEO fields.
-- Broadcast cursor 19654, newest deal id 19682: the 28 deals from the 27e indiafreestuff tick are waiting for the next broadcast.
+- Broadcast cursor 19659, newest deal id 19682: the broadcast is working through the 28 deals from the 27e indiafreestuff tick, 23 left.
 - Session crons 11 of 11. Unpushed commits before this report: 0.
 
 ## Open
