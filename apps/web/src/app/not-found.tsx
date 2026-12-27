@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const LINKS = [
-  { href: "/offers", label: "All live deals" },
+  { href: "/", label: "All live deals" },
   { href: "/categories", label: "Browse categories" },
   { href: "/stores", label: "Browse stores" },
   { href: "/coupons", label: "Coupons" },

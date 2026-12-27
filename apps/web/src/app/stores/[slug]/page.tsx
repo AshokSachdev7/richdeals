@@ -190,7 +190,7 @@ function StoreEmptyState({ name }: { name: string }) {
       </p>
       <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
         <Link
-          href="/offers"
+          href="/"
           className="inline-flex min-h-[44px] items-center rounded-lg bg-brand px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2"
         >
           Browse all live deals

@@ -147,7 +147,7 @@ export type AlternativePage = {
 };
 
 const LINKS = [
-  { href: "/offers", text: "Today's top deals" },
+  { href: "/", text: "Today's top deals" },
   { href: "/freebies", text: "Freebies & low-price finds" },
   { href: "/coupons", text: "Coupons" },
   { href: "/stores", text: "All stores" },
