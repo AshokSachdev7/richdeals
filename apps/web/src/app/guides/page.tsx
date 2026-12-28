@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getPosts } from "@/lib/api";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
-import { absUrl, breadcrumbSchema, RICH_SNIPPETS } from "@/lib/site";
+import { absUrl, breadcrumbSchema, RICH_SNIPPETS, SITE_NAME } from "@/lib/site";
 import POST_REDIRECTS from "../../../post-redirects.json";
 
 // Flat archive of every buying guide (owner 2026-12-07). GSC showed most posts "URL is unknown to
@@ -11,10 +11,14 @@ import POST_REDIRECTS from "../../../post-redirects.json";
 // from the homepage. ponytail: one flat list; split by month/topic only if it grows past ~2,000.
 export const revalidate = 1800;
 
+const TITLE = "All Buying Guides & Product Comparisons";
+const DESC = "Every RichDeals buying guide and product comparison for Indian shoppers, in one list: appliances, gadgets, home, kitchen, beauty and more.";
+
 export const metadata: Metadata = {
-  title: "All Buying Guides & Product Comparisons",
-  description: "Every RichDeals buying guide and product comparison for Indian shoppers, in one list: appliances, gadgets, home, kitchen, beauty and more.",
+  title: TITLE,
+  description: DESC,
   alternates: { canonical: absUrl("/guides") },
+  openGraph: { siteName: SITE_NAME, locale: "en_IN", title: TITLE, description: DESC, url: absUrl("/guides"), type: "website", images: [{ url: absUrl("/og.png"), width: 1200, height: 630 }] },
   robots: { index: true, follow: true, ...RICH_SNIPPETS },
 };
 

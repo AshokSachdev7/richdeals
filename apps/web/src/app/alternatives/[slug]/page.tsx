@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: a.seoTitle,
     description: a.seoDesc,
     alternates: { canonical: absUrl(`/alternatives/${a.slug}`) },
-    openGraph: { siteName: SITE_NAME, locale: "en_IN", title: `${a.seoTitle} | ${SITE_NAME}`, description: a.seoDesc, type: "article", images: [{ url: absUrl("/og.png"), width: 1200, height: 630 }] },
+    openGraph: { siteName: SITE_NAME, locale: "en_IN", title: `${a.seoTitle} | ${SITE_NAME}`, description: a.seoDesc, url: absUrl(`/alternatives/${a.slug}`), type: "article", images: [{ url: absUrl("/og.png"), width: 1200, height: 630 }] },
   };
 }
 

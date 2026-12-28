@@ -7,7 +7,7 @@ import { SITE_NAME, absUrl, breadcrumbSchema } from "@/lib/site";
 
 const TITLE = "Best Deals Buying Guides: What to Check First";
 const DESC =
-  "Buying guides with live deals: earbuds, smartwatches, power banks, perfumes, backpacks, mixer grinders and more. What to check before you buy, with prices checked when listed.";
+  "Buying guides with live deals: earbuds, smartwatches, power banks, perfumes, backpacks, mixer grinders and more. What to check before you buy.";
 
 export const metadata: Metadata = {
   title: TITLE,

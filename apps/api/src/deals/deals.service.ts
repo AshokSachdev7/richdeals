@@ -136,7 +136,7 @@ export class DealsService {
       slug: dto.slug,
       sourceSlug: dto.sourceSlug ?? null,
       title: deMojibake(dto.title),
-      description: dto.description ? deMojibake(dto.description) : null,
+      description: dto.description ? deMojibake(dto.description.replace(/\*\*/g, '')) : null,
       howTo: dto.howTo ?? [],
       image: dto.image ?? null,
       mrp: dto.mrp ?? null,

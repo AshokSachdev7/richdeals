@@ -48,6 +48,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
       locale: "en_IN",
       title: `${title} | ${SITE_NAME}`,
       description,
+      url: absUrl(`/stores/${store.slug}`),
       type: "website",
       // Logo-less stores still need an og:image — fall back to the site card
       // rather than shipping a link preview with no image at all.
