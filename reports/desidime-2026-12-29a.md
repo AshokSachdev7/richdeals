@@ -12,6 +12,8 @@ The 02:32 sweep got short pages (about 5 KB) and found 0 cards. The retry worked
 
 ## Published
 
+| Deal | Product | Store | Price (Rs) |
+|---|---|---|---|
 | #20352 | Goldmedal Nano 3 Pin Travel Adaptor with Mobile Stand | Amazon | 264 (MRP 354) |
 | #20353 | AGARO Grand Egg Boiler and Poacher | Amazon | 989 (MRP 2199) |
 | #20354 | Fitbit Sense 2 Smartwatch, Graphite | Amazon | 20999 (MRP 24999) |
