@@ -28,12 +28,21 @@ const FAQ_H2 = /^##\s+(?:quick\s+)?(?:faqs?|frequently[- ]asked[- ]questions|com
 
 // Pull Q/A pairs from the FAQ section (### question → answer) for FAQPage
 // schema + a styled accordion — big AEO/rich-result win.
+// The FAQ ends at the next H2, or at a `---` rule with no question after it
+// (closing paragraph or CTA), so that text never lands in the last answer.
+function faqEnd(md: string, i: number): number {
+  const h2 = md.slice(i + 2).search(/^##(?!#)/m);
+  const end = h2 < 0 ? md.length : i + 2 + h2;
+  const rule = md.slice(i, end).search(/^---+[ \t]*\r?$(?![\s\S]*^(?:###|\*\*[^*\n]+\?\*\*))/m);
+  return rule < 0 ? end : i + rule;
+}
+
 function extractFaq(md: string): { q: string; a: string; md: string }[] {
   const i = md.search(FAQ_H2);
   if (i < 0) return [];
   // ~119 posts write questions as a bold line (`**Q?**`, answer after) instead
   // of `### Q` — normalise to headings so they get FAQPage + the accordion too.
-  const sect = md.slice(i).split(/^##(?!#)/m).slice(0, 2).join("##").replace(/^\*\*([^*\n]+\?)\*\*[ \t]*/gm, "### $1\n");
+  const sect = md.slice(i, faqEnd(md, i)).replace(/^\*\*([^*\n]+\?)\*\*[ \t]*/gm, "### $1\n");
   const parts = sect.split(/^###\s+/m).slice(1);
   const out: { q: string; a: string; md: string }[] = [];
   for (const p of parts) {
@@ -59,7 +68,7 @@ function extractHowTo(md: string): { name: string; steps: { name: string; text: 
   for (const line of body.split(/\r?\n/)) {
     const li = line.match(/^\s*\d+[.)]\s+(.+)$/);
     if (!li) continue;
-    const text = li[1].replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").trim();
+    const text = li[1].replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\\([*#_[\]])/g, "$1").trim();
     if (text.length < 6) continue;
     steps.push({ name: (text.split(/[.:—–]/)[0].trim() || text).slice(0, 90), text });
   }
@@ -173,7 +182,7 @@ export default async function BlogPostPage({ params }: Props) {
   const faqAt = content.search(FAQ_H2);
   const bodyMd = faq.length ? content.slice(0, faqAt) : content;
   // Sections after the FAQ ("Bottom line", "Sources") render below the accordion.
-  const tailMd = faq.length ? content.slice(faqAt).split(/^(?=##(?!#))/m).slice(1).join("") : "";
+  const tailMd = faq.length ? content.slice(faqEnd(content, faqAt)) : "";
   // ponytail: template already renders post.title as the page <h1>. Strip a leading
   // markdown H1 (77/208 posts lead with `# Title`) so the body doesn't emit a second one.
   const html = marked.parse(bodyMd.replace(/^\s*#\s+.*(?:\r?\n)+/, ""), { async: false }) as string;
