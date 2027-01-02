@@ -48,8 +48,12 @@ export default function BlogCard({ post, featured = false, heading: H = "h2" }: 
         )}
         <div className="mt-4 flex items-center gap-2 text-xs text-gray-400">
           <time dateTime={post.publishedAt}>{date}</time>
-          <span aria-hidden="true">·</span>
-          <span>{readTime(post.content)} min read</span>
+          {post.content && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{readTime(post.content)} min read</span>
+            </>
+          )}
         </div>
       </div>
     </Link>

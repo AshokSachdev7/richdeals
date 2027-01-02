@@ -147,7 +147,9 @@ export interface PostDTO {
 }
 
 export function getPosts(): Promise<Paginated<PostDTO>> {
-  return apiGet(`/posts`, emptyPage<PostDTO>());
+  // Listings only need metadata. The full archive exceeds Next's 2 MB cache
+  // limit. Article pages load their own Markdown separately via getPost.
+  return apiGet(`/posts?lite=1`, emptyPage<PostDTO>());
 }
 
 // Body-less index of every post (~150KB vs 3.7MB) for per-request link pickers.
