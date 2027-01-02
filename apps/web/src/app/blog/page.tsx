@@ -82,6 +82,7 @@ export default async function BlogPage({ searchParams }: Props) {
           Straight-talking shopping guides, coupon tricks and deal breakdowns — written to help you
           pay less, every time you buy.
         </p>
+        <Link href="/guides" className="mt-3 inline-block font-semibold text-brand hover:underline">Browse all guides by topic</Link>
       </header>
 
       {pageItems.length === 0 ? (

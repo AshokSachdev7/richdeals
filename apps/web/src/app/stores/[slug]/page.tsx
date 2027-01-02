@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getStore, getDeals } from "@/lib/api";
 import DealGrid from "@/components/DealGrid";
+import OfferCalculator from "@/components/OfferCalculator";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import SortControl from "@/components/SortControl";
@@ -162,6 +163,14 @@ export default async function StorePage({ params, searchParams }: Props) {
       )}
 
       <Pager basePath={`/stores/${store.slug}`} cursor={nextCursor} params={{ sort }} />
+      {!cursor && store.slug === "flipkart" && (
+        <>
+          <OfferCalculator />
+          <Link className="font-semibold text-brand hover:underline" href="/blog/flipkart-offers-today-india-2026">
+            How to compare Flipkart bank discounts and coupons
+          </Link>
+        </>
+      )}
       {!cursor && (
         <CollectionSeo name={store.name} deals={items} variant="store" extraFaqs={seo?.faqs} />
       )}

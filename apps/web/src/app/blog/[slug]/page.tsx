@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import OfferCalculator from "@/components/OfferCalculator";
+import { guideTopic } from "@/lib/guideTopics";
 import { marked } from "marked";
 import { getPost, getPosts } from "@/lib/api";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -189,6 +191,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   const date = new Date(post.publishedAt).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
   const cover = postCover(post);
+  const topic = guideTopic(post.slug);
   const related = relatedPosts(post, all.items, 6);
   const { newer, older } = postNeighbours(post, all.items);
 
@@ -228,6 +231,9 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       )}
 
+      {["flipkart-offers-today-india-2026", "flipkart-offers-today-live-deals-2026",
+        "how-to-spot-fake-discounts-amazon-flipkart-india-2026", "amazon-vs-flipkart-which-is-cheaper-india-2026",
+        "bank-offers-online-shopping-india-2026", "how-to-use-bank-offers-online-shopping-india"].includes(post.slug) && <OfferCalculator />}
       {/* Body */}
       <div
         className={PROSE}
@@ -270,6 +276,9 @@ export default async function BlogPostPage({ params }: Props) {
         </Link>
       </div>
 
+      <Link href={`/guides#${topic.id}`} className="mt-8 inline-block font-semibold text-brand hover:underline">
+        Browse {topic.label.toLowerCase()}
+      </Link>
       {/* Related */}
       {related.length > 0 && (
         <section className="mt-14" aria-labelledby="related-heading">
